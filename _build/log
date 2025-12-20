@@ -1,6 +1,0 @@
-# dune init proj lab-3-fp
-# OCAMLPARAM: unset
-# Shared cache: enabled-except-user-rules
-# Shared cache location: /home/incace/.cache/dune/db
-# Workspace root: /home/incace/Desktop/5_sem/fp/lab-3-fp
-# Auto-detected concurrency: 4
