@@ -52,7 +52,6 @@ jobs:
 
     - name: Install ocamlformat
       run: opam install ocamlformat --yes
-      run: opam install . --deps-only
 
     - name: Check formatting
       run: opam exec -- dune build @fmt
