@@ -1,0 +1,4 @@
+profile = janestreet
+version = 0.27.0
+margin = 100
+break-cases = fit
