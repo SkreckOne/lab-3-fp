@@ -1,2 +1,4 @@
 (test
- (name test_lab_3_fp))
+ (name test_lab_3_fp)
+ (modules test_lab_3_fp)
+ (libraries alcotest lab_3_fp))

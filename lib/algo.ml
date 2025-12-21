@@ -19,8 +19,8 @@ let calc_div_dif window =
     | [] -> []
     | first_diff :: _ ->
       let a_i = first_diff.p.y in
-        let next_level = inner_cycle cur_div_level in
-        a_i :: outer_cycle next_level
+      let next_level = inner_cycle cur_div_level in
+      a_i :: outer_cycle next_level
   in
   outer_cycle init_list
 ;;
