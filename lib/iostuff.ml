@@ -12,7 +12,6 @@ let parse_point line =
 let algo_to_string algo =
   match algo with
   | Types.Linear -> "linear"
-  | Types.Gaus -> "gaus"
   | Types.Lagrange -> "lagrange"
   | Types.Newton -> "newton"
 ;;

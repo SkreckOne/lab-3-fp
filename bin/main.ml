@@ -1,5 +1,5 @@
 let usage_msg =
-  "[--newton][--linear][--lagrange][--gauss] [-n] <n value (int)> [--step] <(float) value of algo \
+  "[--newton][--linear][--lagrange] [-n] <n value (int)> [--step] <(float) value of algo \
    step>"
 ;;
 
@@ -18,22 +18,12 @@ let speclist =
   [ "--linear", Arg.Unit (fun () -> set_algo Lab_3_fp.Types.Linear), "Use linear method"
   ; "--newton", Arg.Unit (fun () -> set_algo Lab_3_fp.Types.Newton), "Use newton method"
   ; "--lagrange", Arg.Unit (fun () -> set_algo Lab_3_fp.Types.Lagrange), "Use lagrange method"
-  ; "--gauss", Arg.Unit (fun () -> set_algo Lab_3_fp.Types.Gaus), "Use gauss method"
   ; "-n", Arg.Set_int arg_n, "Set n"
   ; "--step", Arg.Set_float step, "Set algo step"
   ]
 ;;
 
 let () = Arg.parse speclist anon_fun usage_msg
-
-(* let format_point (p : Lab_3_fp.Types.point) =
-  Printf.sprintf "{x=%.2f; y=%.2f}" p.x p.y
-
-
-let print_window window =
-  let points_str = List.map format_point window in
-  Printf.printf "Current window: [%s]\n%!" (String.concat ", " points_str)
-*)
 
 let generate_seq last_x limit_x step =
   if step <= 0.0
@@ -62,7 +52,6 @@ let rec main_loop window window_size step algo cur_x =
         | Lab_3_fp.Types.Linear -> Lab_3_fp.Algo.linear_algo
         | Lab_3_fp.Types.Newton -> Lab_3_fp.Algo.newton_algo
         | Lab_3_fp.Types.Lagrange -> Lab_3_fp.Algo.lagrange_algo
-        | Lab_3_fp.Types.Gaus -> Lab_3_fp.Algo.gauss_algo
       in
       let shifted_window = List.tl new_window in
       let x_sequence = generate_seq cur_x p.x step in
@@ -81,7 +70,28 @@ let rec main_loop window window_size step algo cur_x =
       in
       main_loop shifted_window window_size step algo new_last_x)
   with
-  | End_of_file -> print_endline "Finished."
+  | End_of_file ->
+    (match window with
+     | [] -> ()
+     | _ ->
+       let last_p = List.hd (List.rev window) in
+       let alg_func =
+         match algo with
+         | Lab_3_fp.Types.Linear -> Lab_3_fp.Algo.linear_algo
+         | Lab_3_fp.Types.Newton -> Lab_3_fp.Algo.newton_algo
+         | Lab_3_fp.Types.Lagrange -> Lab_3_fp.Algo.lagrange_algo
+       in
+       let x_sequence = generate_seq cur_x last_p.x step in
+       Seq.iter
+         (fun target_x ->
+            let target_y = alg_func window target_x in
+            Printf.printf
+              ">%s: %.2f %.2f\n%!"
+              (Lab_3_fp.Iostuff.algo_to_string algo)
+              target_x
+              target_y)
+         x_sequence);
+    print_endline "Finished."
 ;;
 
 let () =
@@ -91,7 +101,10 @@ let () =
   | Lab_3_fp.Types.Linear ->
     let window_size = 2 in
     main_loop window window_size !step algo 0.0
+  | Lab_3_fp.Types.Lagrange ->
+    let window_size = if !arg_n >= 1 && !arg_n <= 20 then !arg_n else exit 1 in
+    main_loop window window_size !step algo 0.0
   | _ ->
-    let window_size = max 4 !arg_n in
+    let window_size = max 2 !arg_n in
     main_loop window window_size !step algo 0.0
 ;;
