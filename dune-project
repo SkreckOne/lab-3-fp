@@ -19,7 +19,11 @@
  (name lab-3-fp)
  (synopsis "A short synopsis")
  (description "A longer description")
- (depends ocaml alcotest)
+ (depends
+  ocaml
+  alcotest
+  (ocamlformat
+   (>= 0.26.2)))
  (tags
   ("add topics" "to describe" your project)))
 
