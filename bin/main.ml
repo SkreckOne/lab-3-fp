@@ -100,7 +100,7 @@ let rec main_loop window window_size step algo cur_x =
 
 let () =
   let algo = match !selected_algo with Some a -> a | None -> exit 1 in
-  if !step < 0.0
+  if !step <= 0.0
   then failwith "negative step"
   else (
     let window = [] in
