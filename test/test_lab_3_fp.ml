@@ -1,4 +1,4 @@
-open Lab_3_fp.Types
+open Lab_3_fp.Point
 open Lab_3_fp.Algo
 
 let eps = 1e-7

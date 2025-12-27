@@ -1,4 +1,10 @@
-open Types
+open Point
+
+type dif_div_t =
+  { p : Point.point
+  ; min_x : float
+  ; max_x : float
+  }
 
 let calc_div_dif window =
   let init_list = List.map (fun p -> { p; min_x = p.x; max_x = p.x }) window in
@@ -6,7 +12,7 @@ let calc_div_dif window =
     match div_dif_i with
     | p1 :: p2 :: others ->
       let new_diff =
-        { Types.p = { x = 0.0; y = (p2.p.y -. p1.p.y) /. (p2.max_x -. p1.min_x) }
+        { p = { x = 0.0; y = (p2.p.y -. p1.p.y) /. (p2.max_x -. p1.min_x) }
         ; min_x = p1.min_x
         ; max_x = p2.max_x
         }
@@ -40,7 +46,7 @@ let newton_algo window target_x =
 
 let linear_algo window target_x =
   match window with
-  | [ p1; p2 ] ->
+  | p1 :: p2 :: _ ->
     let x0 = p1.x in
     let y0 = p1.y in
     let x1 = p2.x in
@@ -68,4 +74,13 @@ let lagrange_algo window target_x =
       cycle rest (acc +. (p_i.y *. l_i))
   in
   cycle window 0.0
+;;
+
+type chosen_algo =
+  | Linear
+  | Newton
+  | Lagrange
+
+let algo_to_string algo =
+  match algo with Linear -> "linear" | Lagrange -> "lagrange" | Newton -> "newton"
 ;;

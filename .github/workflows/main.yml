@@ -2,6 +2,8 @@ name: OCaml CI
 
 on:
   push:
+    branches: [ main, fixes]
+  pull_request:
     branches: [ main ]
 
 jobs:
